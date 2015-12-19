@@ -83,7 +83,6 @@ class Command(BaseCommand):
     def store_tenant(self, **fields):
         try:
             tenant = get_tenant_model().objects.create(**fields)
-            tenant.save()
             return tenant
         except exceptions.ValidationError as e:
             self.stderr.write("Error: %s" % '; '.join(e.messages))
